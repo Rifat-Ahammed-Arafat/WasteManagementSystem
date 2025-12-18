@@ -1,0 +1,104 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.Data.SqlClient;
+
+namespace WasteManagementSystem
+{
+    public partial class PaymentDetailsForm200 : Form
+    {
+        private const string connectionString = "data source=DESKTOP-3LGATT9\\SQLEXPRESS; database=PROJECT; integrated security=SSPI";
+        public PaymentDetailsForm200()
+        {
+            InitializeComponent();
+        }
+
+        private bool UpdateUserSubscriptionStatus(string username)
+        {
+            // Registration টেবিলের IsPremium কলামটিকে 0 (Standard/Basic) এ আপডেট করা হচ্ছে।
+            string query = "UPDATE [dbo].[Registration] SET IsPremium = 0 WHERE USERNAME = @Username";
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@Username", username);
+                        connection.Open();
+                        return command.ExecuteNonQuery() > 0;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Database error during subscription update: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            // ... (Validation Code remains the same) ...
+
+            // Validate if the Amount is exactly 200
+            if (!decimal.TryParse(textBox3.Text, out decimal amount) || amount != 200)
+            {
+                MessageBox.Show("Amount must be exactly 200 for the payment!", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Validation successful, proceed to update subscription
+            string username = CurrentUser.LoggedInUsername;
+
+            if (string.IsNullOrEmpty(username))
+            {
+                MessageBox.Show("Username not found. Please log in again.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (UpdateUserSubscriptionStatus(username)) // আপডেট সফল হলে
+            {
+                MessageBox.Show("Payment Successful! You are now a Standard subscriber.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                this.Hide();
+                StandardWasteSubmissionRequestForm form4 = new StandardWasteSubmissionRequestForm();
+                form4.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("Payment Successful, but failed to update subscription status.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            PaymentMethodForm200 form4 = new PaymentMethodForm200();
+            form4.ShowDialog();
+        }
+
+        private void label4_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+
+        }
+
+        private void checkBox1_CheckedChanged(object sender, EventArgs e)
+        {
+            if (checkBox1.Checked == false)
+            {
+                textBox2.UseSystemPasswordChar = true;
+            }
+            else
+            {
+                textBox2.UseSystemPasswordChar = false;
+            }
+        }
+    }
+}

@@ -1,0 +1,305 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{9DD69E45-53CA-4BDC-9BD9-25AD09602DE9}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>WasteManagementSystem</RootNamespace>
+    <AssemblyName>WasteManagementSystem</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>
+    </StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CurrentUser.cs" />
+    <Compile Include="UserLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UserLogin.Designer.cs">
+      <DependentUpon>UserLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserManagementForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UserManagementForm.Designer.cs">
+      <DependentUpon>UserManagementForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OrderViewForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OrderViewForm.Designer.cs">
+      <DependentUpon>OrderViewForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CashierDashboardForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CashierDashboardForm.Designer.cs">
+      <DependentUpon>CashierDashboardForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ProductManagementForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ProductManagementForm.Designer.cs">
+      <DependentUpon>ProductManagementForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PointOfSaleForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PointOfSaleForm.Designer.cs">
+      <DependentUpon>PointOfSaleForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="StandardWasteSubmissionRequestForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="StandardWasteSubmissionRequestForm.Designer.cs">
+      <DependentUpon>StandardWasteSubmissionRequestForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PremiumWasteSubmissionRequestForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PremiumWasteSubmissionRequestForm.Designer.cs">
+      <DependentUpon>PremiumWasteSubmissionRequestForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CashierLoginForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CashierLoginForm.Designer.cs">
+      <DependentUpon>CashierLoginForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PaymentMethodForm2100.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PaymentMethodForm2100.Designer.cs">
+      <DependentUpon>PaymentMethodForm2100.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PaymentDetailsForm2100.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PaymentDetailsForm2100.Designer.cs">
+      <DependentUpon>PaymentDetailsForm2100.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserRegistrationForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UserRegistrationForm.Designer.cs">
+      <DependentUpon>UserRegistrationForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PasswordRecoveryForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PasswordRecoveryForm.Designer.cs">
+      <DependentUpon>PasswordRecoveryForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ResetPasswordForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ResetPasswordForm.Designer.cs">
+      <DependentUpon>ResetPasswordForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PaymentMethodForm200.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PaymentMethodForm200.Designer.cs">
+      <DependentUpon>PaymentMethodForm200.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PaymentDetailsForm200.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PaymentDetailsForm200.Designer.cs">
+      <DependentUpon>PaymentDetailsForm200.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PaymentMethodForm5600.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PaymentMethodForm5600.Designer.cs">
+      <DependentUpon>PaymentMethodForm5600.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PaymentDetailsForm5600.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PaymentDetailsForm5600.Designer.cs">
+      <DependentUpon>PaymentDetailsForm5600.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RoleSelectionForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RoleSelectionForm.Designer.cs">
+      <DependentUpon>RoleSelectionForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CleaningRequestForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CleaningRequestForm.Designer.cs">
+      <DependentUpon>CleaningRequestForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AdminLoginForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AdminLoginForm.Designer.cs">
+      <DependentUpon>AdminLoginForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AdminDashboardForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AdminDashboardForm.Designer.cs">
+      <DependentUpon>AdminDashboardForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="BuySubscriptionForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BuySubscriptionForm.Designer.cs">
+      <DependentUpon>BuySubscriptionForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PaymentMethodForm500.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PaymentMethodForm500.Designer.cs">
+      <DependentUpon>PaymentMethodForm500.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PaymentDetailsForm500.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PaymentDetailsForm500.Designer.cs">
+      <DependentUpon>PaymentDetailsForm500.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="UserLogin.resx">
+      <DependentUpon>UserLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserManagementForm.resx">
+      <DependentUpon>UserManagementForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="OrderViewForm.resx">
+      <DependentUpon>OrderViewForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CashierDashboardForm.resx">
+      <DependentUpon>CashierDashboardForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ProductManagementForm.resx">
+      <DependentUpon>ProductManagementForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PointOfSaleForm.resx">
+      <DependentUpon>PointOfSaleForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="StandardWasteSubmissionRequestForm.resx">
+      <DependentUpon>StandardWasteSubmissionRequestForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PremiumWasteSubmissionRequestForm.resx">
+      <DependentUpon>PremiumWasteSubmissionRequestForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CashierLoginForm.resx">
+      <DependentUpon>CashierLoginForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PaymentMethodForm2100.resx">
+      <DependentUpon>PaymentMethodForm2100.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PaymentDetailsForm2100.resx">
+      <DependentUpon>PaymentDetailsForm2100.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserRegistrationForm.resx">
+      <DependentUpon>UserRegistrationForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PasswordRecoveryForm.resx">
+      <DependentUpon>PasswordRecoveryForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ResetPasswordForm.resx">
+      <DependentUpon>ResetPasswordForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PaymentMethodForm200.resx">
+      <DependentUpon>PaymentMethodForm200.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PaymentDetailsForm200.resx">
+      <DependentUpon>PaymentDetailsForm200.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PaymentMethodForm5600.resx">
+      <DependentUpon>PaymentMethodForm5600.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PaymentDetailsForm5600.resx">
+      <DependentUpon>PaymentDetailsForm5600.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RoleSelectionForm.resx">
+      <DependentUpon>RoleSelectionForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CleaningRequestForm.resx">
+      <DependentUpon>CleaningRequestForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AdminLoginForm.resx">
+      <DependentUpon>AdminLoginForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AdminDashboardForm.resx">
+      <DependentUpon>AdminDashboardForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BuySubscriptionForm.resx">
+      <DependentUpon>BuySubscriptionForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PaymentMethodForm500.resx">
+      <DependentUpon>PaymentMethodForm500.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PaymentDetailsForm500.resx">
+      <DependentUpon>PaymentDetailsForm500.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
