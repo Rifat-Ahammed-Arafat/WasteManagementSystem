@@ -5,7 +5,6 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
-using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -32,20 +31,14 @@ namespace WasteManagementSystem
 
         private void button1_Click(object sender, EventArgs e)
         {
-
-
-
-
             string connectionString = "data source=DESKTOP-3LGATT9\\SQLEXPRESS; database=PROJECT; integrated security=SSPI";
 
-           
             string USERNAME = textBox2.Text.Trim();
             string PASSWORD = textBox3.Text.Trim();
             string EMAIL = textBox4.Text.Trim();
             string PHONE_NUMBER = textBox5.Text.Trim();
             string ADDRESS = richTextBox1.Text.Trim();
 
-          
             if (string.IsNullOrWhiteSpace(USERNAME) || string.IsNullOrWhiteSpace(PASSWORD) ||
                 string.IsNullOrWhiteSpace(EMAIL) || string.IsNullOrWhiteSpace(PHONE_NUMBER) || string.IsNullOrWhiteSpace(ADDRESS))
             {
@@ -53,7 +46,6 @@ namespace WasteManagementSystem
                 return;
             }
 
-           
             string checkQuery = "SELECT COUNT(*) FROM Registration WHERE USERNAME = @USERNAME";
 
             using (SqlConnection connection = new SqlConnection(connectionString))
@@ -75,7 +67,6 @@ namespace WasteManagementSystem
                         }
                     }
 
-                    
                     string insertQuery = "INSERT INTO Registration (USERNAME, PASSWORD, EMAIL, PHONE_NUMBER, ADDRESS) " +
                                          "VALUES (@USERNAME, @PASSWORD, @EMAIL, @PHONE_NUMBER, @ADDRESS)";
 
@@ -110,11 +101,6 @@ namespace WasteManagementSystem
            
         }
 
-
-
-
-        
-
         private void checkBox1_CheckedChanged(object sender, EventArgs e)
         {
             if (checkBox1.Checked == false)
@@ -125,9 +111,6 @@ namespace WasteManagementSystem
             {
                 textBox3.UseSystemPasswordChar = false;
             }
-
-
-
         }
 
         private void label8_Click(object sender, EventArgs e)
@@ -143,11 +126,9 @@ namespace WasteManagementSystem
 
         private void pictureBox2_Click(object sender, EventArgs e)
         {
-
             this.Hide();
             UserLogin form = new UserLogin();
             form.ShowDialog();
-
         }
 
         private void textBox3_TextChanged(object sender, EventArgs e)

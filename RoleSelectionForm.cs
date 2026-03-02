@@ -54,5 +54,10 @@ namespace WasteManagementSystem
             CashierLoginForm form = new CashierLoginForm();
             form.ShowDialog();
         }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

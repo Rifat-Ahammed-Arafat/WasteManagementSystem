@@ -22,33 +22,6 @@ namespace WasteManagementSystem
 
         }
 
-        private void button1_Click(object sender, EventArgs e)
-        {
-
-            this.Hide();
-            PaymentDetailsForm500 form4 = new PaymentDetailsForm500();
-            form4.ShowDialog();
-
-
-        }
-
-        private void button2_Click(object sender, EventArgs e)
-        {
-            this.Hide();
-            BuySubscriptionForm form = new BuySubscriptionForm();
-            form.ShowDialog();
-        }
-
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void checkBox1_CheckedChanged(object sender, EventArgs e)
-        {
-
-        }
-
         private void button1_Click_1(object sender, EventArgs e)
         {
             string selectedPaymentMethod = string.Empty;
@@ -72,27 +45,28 @@ namespace WasteManagementSystem
             this.Hide();
             PaymentDetailsForm500 form4 = new PaymentDetailsForm500();
             form4.ShowDialog();
-
         }
 
         private void button2_Click_1(object sender, EventArgs e)
         {
-          
             this.Hide();
             BuySubscriptionForm form4 = new BuySubscriptionForm();
             form4.ShowDialog();
-
         }
 
-        private void label2_Click(object sender, EventArgs e)
+        private void label1_Click(object sender, EventArgs e)
         {
-            Application.Exit();
 
         }
 
         private void radioButton1_CheckedChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
         }
     }
 }

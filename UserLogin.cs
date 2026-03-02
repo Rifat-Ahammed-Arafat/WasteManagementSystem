@@ -50,7 +50,6 @@ namespace WasteManagementSystem
 
                         if (count > 0)
                         {
-                            // ✅ সংশোধন: সফল লগইনের পর ইউজারনেম গ্লোবালি সেভ করা হলো
                             CurrentUser.LoggedInUsername = USERNAME;
 
                             MessageBox.Show("Login successful!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -100,31 +99,18 @@ namespace WasteManagementSystem
 
         }
 
-        private void backgroundWorker1_DoWork(object sender, DoWorkEventArgs e)
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void label6_Click(object sender, EventArgs e)
         {
 
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
-            this.Hide();
-            UserRegistrationForm form = new UserRegistrationForm();
-            form.ShowDialog();
-
-
-        }
-
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void pictureBox2_Click(object sender, EventArgs e)
-        {
-
-            this.Hide();
-            RoleSelectionForm form = new RoleSelectionForm();
-            form.ShowDialog();
 
         }
 
@@ -133,11 +119,13 @@ namespace WasteManagementSystem
 
         }
 
-        private void label6_Click(object sender, EventArgs e)
+        private void backgroundWorker1_DoWork(object sender, DoWorkEventArgs e)
         {
-            this.Hide();
-            PasswordRecoveryForm form = new PasswordRecoveryForm();
-            form.ShowDialog();
+
+        }
+
+        private void pictureBox2_Click(object sender, EventArgs e)
+        {
 
         }
     }

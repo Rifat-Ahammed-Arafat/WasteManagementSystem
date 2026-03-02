@@ -135,9 +135,6 @@ namespace WasteManagementSystem
             }
         }
 
-
-        
-
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
@@ -270,12 +267,10 @@ namespace WasteManagementSystem
          
             string query = "SELECT * FROM Registration";
 
-          
             try
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
-                   
                     connection.Open();
 
                     using (SqlCommand command = new SqlCommand(query, connection))
@@ -285,10 +280,8 @@ namespace WasteManagementSystem
                             DataTable dataTable = new DataTable();
                             adapter.Fill(dataTable);
 
-                          
                             dataGridView1.DataSource = dataTable;
 
-                          
                             if (dataTable.Rows.Count == 0)
                             {
                                 MessageBox.Show("No records found.", "Refresh Result", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -297,14 +290,12 @@ namespace WasteManagementSystem
                     }
                 }
             }
-            catch (SqlException ex)
+            catch (SqlException ex)            
             {
-                
                 MessageBox.Show($"An error occurred while refreshing the data: {ex.Message}", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             catch (Exception ex)
             {
-             
                 MessageBox.Show($"An unexpected error occurred: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }

@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Data.SqlClient;
 
 namespace WasteManagementSystem
 {
@@ -21,7 +21,6 @@ namespace WasteManagementSystem
 
         private bool UpdateUserSubscriptionStatus(string username)
         {
-            // Registration টেবিলের IsPremium কলামটিকে 0 (Standard/Basic) এ আপডেট করা হচ্ছে।
             string query = "UPDATE [dbo].[Registration] SET IsPremium = 0 WHERE USERNAME = @Username";
 
             try
@@ -45,16 +44,20 @@ namespace WasteManagementSystem
 
         private void button1_Click(object sender, EventArgs e)
         {
-            // ... (Validation Code remains the same) ...
+            if (string.IsNullOrWhiteSpace(textBox1.Text) ||
+                string.IsNullOrWhiteSpace(textBox2.Text) ||
+                string.IsNullOrWhiteSpace(textBox3.Text))
+            {
+                MessageBox.Show("All fields must be filled!", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
-            // Validate if the Amount is exactly 200
             if (!decimal.TryParse(textBox3.Text, out decimal amount) || amount != 200)
             {
                 MessageBox.Show("Amount must be exactly 200 for the payment!", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            // Validation successful, proceed to update subscription
             string username = CurrentUser.LoggedInUsername;
 
             if (string.IsNullOrEmpty(username))
@@ -63,7 +66,7 @@ namespace WasteManagementSystem
                 return;
             }
 
-            if (UpdateUserSubscriptionStatus(username)) // আপডেট সফল হলে
+            if (UpdateUserSubscriptionStatus(username))
             {
                 MessageBox.Show("Payment Successful! You are now a Standard subscriber.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.Hide();
@@ -86,7 +89,6 @@ namespace WasteManagementSystem
         private void label4_Click(object sender, EventArgs e)
         {
             Application.Exit();
-
         }
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)

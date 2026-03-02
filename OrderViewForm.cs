@@ -32,10 +32,8 @@ namespace WasteManagementSystem
                         DataTable dataTable = new DataTable();
                         adapter.Fill(dataTable);
 
-                        
                         dataGridView4.DataSource = dataTable;
 
-                        
                         dataGridView4.Columns["ORDER_ID"].HeaderText = "Order ID";
                         dataGridView4.Columns["PRODUCT_ID"].HeaderText = "Product ID";
                         dataGridView4.Columns["PRODUCT_NAME"].HeaderText = "Product Name";

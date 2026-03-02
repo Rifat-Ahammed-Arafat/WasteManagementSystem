@@ -41,7 +41,6 @@ namespace WasteManagementSystem
         {
             string selectedPaymentMethod = string.Empty;
 
-            // Determine which radio button is selected
             if (radioButton1.Checked)
                 selectedPaymentMethod = "Bkash";
             else if (radioButton2.Checked)

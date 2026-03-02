@@ -14,7 +14,7 @@ namespace WasteManagementSystem
 {
     public partial class AdminDashboardForm : Form
     {
-
+        private const string connectionString = "data source=DESKTOP-3LGATT9\\SQLEXPRESS; database=PROJECT; integrated security=SSPI";
 
         public AdminDashboardForm()
         {
@@ -28,29 +28,21 @@ namespace WasteManagementSystem
         {
             try
             {
-                
-                string connectionString = "data source=DESKTOP-3LGATT9\\SQLEXPRESS; database=PROJECT; integrated security=SSPI";
-
-             
                 string query = @"SELECT [SUBSCRIPTION_ID], [USERNAME], [SUBMISSION_DATE], [WASTE_TYPE], [CLEANING]
                                  FROM [dbo].[RequestFromPremium]";
 
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
                     connection.Open();
-
-                   
                     SqlDataAdapter adapter = new SqlDataAdapter(query, connection);
                     DataTable table = new DataTable();
                     adapter.Fill(table);
-
-               
                     dataGridView2.DataSource = table;
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"An error occurred while loading data: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"An error occurred while loading Premium data: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -58,30 +50,24 @@ namespace WasteManagementSystem
         {
             try
             {
-              
-                string connectionString = "data source=DESKTOP-3LGATT9\\SQLEXPRESS; database=PROJECT; integrated security=SSPI";
-
-                
                 string query = @"SELECT [SUBSCRIPTION_ID], [USERNAME], [SUBMISSION_DATE], [WASTE_ID]
                                  FROM [dbo].[RequestFromStandard]";
 
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
                     connection.Open();
-
                     SqlDataAdapter adapter = new SqlDataAdapter(query, connection);
                     DataTable table = new DataTable();
                     adapter.Fill(table);
-
-              
                     dataGridView1.DataSource = table;
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"An error occurred while loading data: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"An error occurred while loading Standard data: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
         private void button1_Click(object sender, EventArgs e)
         {
            
@@ -92,7 +78,6 @@ namespace WasteManagementSystem
             this.Hide();
             UserManagementForm form10 = new UserManagementForm();
             form10.ShowDialog();
-
         }
 
         private void label2_Click(object sender, EventArgs e)
@@ -123,11 +108,9 @@ namespace WasteManagementSystem
         {
             
         }
+
         private void DisplayTotalPrice()
         {
-            string connectionString = "data source=DESKTOP-3LGATT9\\SQLEXPRESS; database=PROJECT; integrated security=SSPI";
-
-           
             string query = "SELECT SUM(PRICE * QUANTITY) AS totalPrice FROM [dbo].[ORDERS]";
 
             try
@@ -137,23 +120,23 @@ namespace WasteManagementSystem
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         connection.Open();
-
                         object result = command.ExecuteScalar();
 
                         if (result != null && result != DBNull.Value)
                         {
                             decimal totalPrice = Convert.ToDecimal(result);
-
-                         
                             labelPrice.Text = $" {totalPrice:C2}"; 
                         }
-                  
+                        else
+                        {
+                            labelPrice.Text = " $0.00";
+                        }
                     }
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error retrieving product price: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Error retrieving total price: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

@@ -14,6 +14,8 @@ namespace WasteManagementSystem
 {
     public partial class StandardWasteSubmissionRequestForm : Form
     {
+        private const string connectionString = "data source=DESKTOP-3LGATT9\\SQLEXPRESS; database=PROJECT; integrated security=SSPI";
+
         public StandardWasteSubmissionRequestForm()
         {
             InitializeComponent();
@@ -40,20 +42,18 @@ namespace WasteManagementSystem
 
         private void button2_Click(object sender, EventArgs e)
         {
-            string username = textBox1.Text.Trim();
+            string username = CurrentUser.LoggedInUsername;
             DateTime submissionDate = dateTimePicker1.Value;
 
-            // Get the selected waste types
             List<int> wasteIDs = new List<int>();
-            if (checkBox1.Checked) wasteIDs.Add(1); // Example ID for Metal
-            if (checkBox2.Checked) wasteIDs.Add(2); // Example ID for Plastic
-            if (checkBox3.Checked) wasteIDs.Add(3); // Example ID for Organic
-            if (checkBox4.Checked) wasteIDs.Add(4); // Example ID for Liquid
+            if (checkBox1.Checked) wasteIDs.Add(1);
+            if (checkBox2.Checked) wasteIDs.Add(2);
+            if (checkBox3.Checked) wasteIDs.Add(3);
+            if (checkBox4.Checked) wasteIDs.Add(4);
 
-            // Validate input
             if (string.IsNullOrEmpty(username))
             {
-                MessageBox.Show("Please enter your username.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please log in again. Username not found.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -63,17 +63,14 @@ namespace WasteManagementSystem
                 return;
             }
 
-            // Check if the username exists in the table
             if (!DoesUserHaveSubscription(username))
             {
-                MessageBox.Show("The user does not have a valid subscription.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("The user does not have a valid subscription. Please buy a subscription first.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            // Insert data into the table
             try
             {
-                string connectionString = "data source=DESKTOP-3LGATT9\\SQLEXPRESS; database=PROJECT; integrated security=SSPI";
                 string query = "INSERT INTO [dbo].[RequestFromStandard] (USERNAME, SUBMISSION_DATE, WASTE_ID) " +
                                "VALUES (@Username, @SubmissionDate, @WasteID)";
 
@@ -96,7 +93,6 @@ namespace WasteManagementSystem
 
                 MessageBox.Show("Submission saved successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                // Clear the form after submission
                 ClearForm();
                 this.Hide();
                 CleaningRequestForm form = new CleaningRequestForm();
@@ -108,14 +104,11 @@ namespace WasteManagementSystem
             }
         }
 
-
         private bool DoesUserHaveSubscription(string username)
         {
-            string connectionString = "data source=DESKTOP-3LGATT9\\SQLEXPRESS; database=PROJECT; integrated security=SSPI";
-
             try
             {
-                string query = "SELECT COUNT(*) FROM [dbo].[RequestFromStandard] WHERE USERNAME = @Username";
+                string query = "SELECT COUNT(*) FROM [dbo].[Registration] WHERE USERNAME = @Username";
 
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
@@ -138,12 +131,10 @@ namespace WasteManagementSystem
 
         private void ClearForm()
         {
-            textBox1.Clear();
             checkBox1.Checked = false;
             checkBox2.Checked = false;
             checkBox3.Checked = false;
             checkBox4.Checked = false;
-           
         }
 
         private void label3_Click(object sender, EventArgs e)

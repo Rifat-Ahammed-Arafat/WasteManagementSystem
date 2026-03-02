@@ -26,7 +26,6 @@ namespace WasteManagementSystem
 
         private bool UpdateUserSubscriptionStatus(string username)
         {
-            // Registration টেবিলের IsPremium কলামটিকে 1 (Premium) এ আপডেট করা হচ্ছে।
             string query = "UPDATE [dbo].[Registration] SET IsPremium = 1 WHERE USERNAME = @Username";
 
             try
@@ -37,14 +36,13 @@ namespace WasteManagementSystem
                     {
                         command.Parameters.AddWithValue("@Username", username);
                         connection.Open();
-                        // যদি কমপক্ষে একটি সারি আপডেট হয়, তবে true রিটার্ন করবে
                         return command.ExecuteNonQuery() > 0;
                     }
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"ডাটাবেসে সাবস্ক্রিপশন আপডেট করার সময় ত্রুটি: {ex.Message}", "ত্রুটি", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Database error during subscription update: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
         }
@@ -79,50 +77,40 @@ namespace WasteManagementSystem
 
         private void button1_Click_1(object sender, EventArgs e)
         {
-            // 1. ইনপুট যাচাই (Validation)
             if (string.IsNullOrWhiteSpace(textBox1.Text) ||
                 string.IsNullOrWhiteSpace(textBox2.Text) ||
                 string.IsNullOrWhiteSpace(textBox3.Text))
             {
-                MessageBox.Show("সমস্ত ফিল্ড পূরণ করতে হবে!", "যাচাইকরণ ত্রুটি", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("All fields must be filled!", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             if (!decimal.TryParse(textBox3.Text, out decimal amount) || amount != 500)
             {
-                MessageBox.Show("পেমেন্টের পরিমাণ অবশ্যই 500 হতে হবে!", "যাচাইকরণ ত্রুটি", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Amount must be exactly 500 for the payment!", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            // 2. ইউজারনেম অ্যাক্সেস
-            string username = CurrentUser.LoggedInUsername; // ⭐ গ্লোবাল ক্লাস থেকে ইউজারনেম নেওয়া হলো
+            string username = CurrentUser.LoggedInUsername;
 
             if (string.IsNullOrEmpty(username))
             {
-                MessageBox.Show("লগইন করা ইউজারনেম পাওয়া যায়নি। দয়া করে আবার লগইন করুন।", "ত্রুটি", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Username not found. Please log in again.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            // 3. সাবস্ক্রিপশন স্ট্যাটাস আপডেট
             if (UpdateUserSubscriptionStatus(username))
             {
-                // আপডেট সফল
-                MessageBox.Show("পেমেন্ট সফল! আপনি এখন একজন প্রিমিয়াম সাবস্ক্রাইবার।", "সফলতা", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Payment Successful! You are now a Premium subscriber.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.Hide();
                 PremiumWasteSubmissionRequestForm form4 = new PremiumWasteSubmissionRequestForm();
                 form4.ShowDialog();
             }
             else
             {
-                // পেমেন্ট সফল কিন্তু ডাটাবেস আপডেট ব্যর্থ
-                MessageBox.Show("পেমেন্ট সফল হয়েছে, কিন্তু সাবস্ক্রিপশন স্ট্যাটাস আপডেট করা যায়নি। সাপোর্টে যোগাযোগ করুন।", "ত্রুটি", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Payment Successful, but failed to update subscription status.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-           
-        
-           
-
-        
 
         private void button2_Click_1(object sender, EventArgs e)
         {

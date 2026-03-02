@@ -23,12 +23,10 @@ namespace WasteManagementSystem
         {
             InitializeComponent();
 
-            // Initialize components and load data
             InitializeOrderedProductsTable();
             LoadProductData();
             CalculateTotalPriceAndChange();
 
-            // Set up ComboBox for product categories
             comboBox1.Items.Add("Plastic");
             comboBox1.Items.Add("Metal");
             comboBox1.Items.Add("Liquid");
@@ -40,7 +38,6 @@ namespace WasteManagementSystem
         {
             string connectionString = "data source=DESKTOP-3LGATT9\\SQLEXPRESS; database=PROJECT; integrated security=SSPI";
 
-            // Query to fetch available products
             string query = "SELECT PRODUCT_ID, PRODUCT_NAME, CREATED_FROM, PRICE, STOCK " +
                            "FROM [dbo].[PRODUCT] WHERE STOCK > 0";
 
@@ -53,7 +50,6 @@ namespace WasteManagementSystem
                         DataTable dataTable = new DataTable();
                         adapter.Fill(dataTable);
 
-                        // Bind the data to the DataGridView
                         dataGridView1.DataSource = dataTable;
                     }
                 }
@@ -66,15 +62,13 @@ namespace WasteManagementSystem
 
         private void InitializeOrderedProductsTable()
         {
-            // Define columns for ordered products
             orderedProductsTable.Columns.Add("PRODUCT_ID", typeof(int));
             orderedProductsTable.Columns.Add("PRODUCT_NAME", typeof(string));
             orderedProductsTable.Columns.Add("CREATED_FROM", typeof(string));
             orderedProductsTable.Columns.Add("PRICE", typeof(decimal));
             orderedProductsTable.Columns.Add("QUANTITY", typeof(int));
-            orderedProductsTable.Columns.Add("STOCK", typeof(int)); // Include stock
+            orderedProductsTable.Columns.Add("STOCK", typeof(int));
 
-            // Bind the DataTable to the DataGridView
             dataGridView2.DataSource = orderedProductsTable;
         }
 
@@ -82,16 +76,13 @@ namespace WasteManagementSystem
 
         private void button1_Click(object sender, EventArgs e)
         {
-            // Confirm logout
             var result = MessageBox.Show("Are you sure you want to log out?", "Log Out", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (result == DialogResult.Yes)
             {
-                // Redirect to the Login form
-                CashierLoginForm loginForm = new CashierLoginForm(); // Assuming Form1 is your Login form
+                CashierLoginForm loginForm = new CashierLoginForm();
                 loginForm.Show();
 
-                // Close the current form
                 this.Close();
             } 
         }
@@ -110,21 +101,17 @@ namespace WasteManagementSystem
 
         private void button2_Click_1(object sender, EventArgs e)
         {
-            // Open Form12 (Dashboard)
             CashierDashboardForm dashboardForm = new CashierDashboardForm();
             dashboardForm.Show();
 
-            // Close or hide current form (Form14)
-            this.Close(); // Use this.Hide() if you don't want to close the current form
+            this.Close();
         }
 
         private void button5_Click(object sender, EventArgs e)
         {
-            // Open Form14 (Order)
             PointOfSaleForm orderForm = new PointOfSaleForm();
             orderForm.Show();
 
-            // Close or hide current form
             this.Close();
         }
 
@@ -132,7 +119,6 @@ namespace WasteManagementSystem
 
         private void button4_Click(object sender, EventArgs e)
         {
-            // Ensure a product is selected
             if (dataGridView1.SelectedRows.Count > 0)
             {
                 foreach (DataGridViewRow selectedRow in dataGridView1.SelectedRows)
@@ -140,7 +126,6 @@ namespace WasteManagementSystem
                     int selectedQuantity = (int)numericUpDown1.Value; 
                     int availableStock = Convert.ToInt32(selectedRow.Cells["STOCK"].Value); 
 
-                    // Validate quantity
                     if (selectedQuantity <= 0 || selectedQuantity > availableStock)
                     {
                         MessageBox.Show("Please enter a valid quantity within the available stock.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -186,7 +171,6 @@ namespace WasteManagementSystem
                         {
                             foreach (DataRow row in orderedProductsTable.Rows)
                             {
-                                // Insert into ORDERS table
                                 string insertQuery = "INSERT INTO ORDERS (PRODUCT_ID, PRODUCT_NAME, CREATED_FROM, PRICE, QUANTITY) " +
                                                      "VALUES (@ProductId, @ProductName, @CreatedFrom, @Price, @Quantity)";
 
@@ -201,7 +185,6 @@ namespace WasteManagementSystem
                                     insertCommand.ExecuteNonQuery();
                                 }
 
-                                // Update STOCK in the PRODUCT table
                                 string updateQuery = "UPDATE PRODUCT SET STOCK = STOCK - @Quantity WHERE PRODUCT_ID = @ProductId";
 
                                 using (SqlCommand updateCommand = new SqlCommand(updateQuery, connection, transaction))
@@ -213,17 +196,14 @@ namespace WasteManagementSystem
                                 }
                             }
 
-                            // Commit the transaction
                             transaction.Commit();
                             MessageBox.Show("Order saved successfully and stock updated!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                            // Clear ordered products after saving
                             orderedProductsTable.Clear();
-                            LoadProductData(); // Refresh available products
+                            LoadProductData();
                         }
                         catch
                         {
-                            // Rollback transaction on error
                             transaction.Rollback();
                             throw;
                         }
@@ -240,12 +220,10 @@ namespace WasteManagementSystem
         {
             string connectionString = "data source=DESKTOP-3LGATT9\\SQLEXPRESS; database=PROJECT; integrated security=SSPI";
 
-            // Get input values
             string productId = textBox2.Text.Trim();
             string productName = textBox3.Text.Trim();
             string createdFrom = comboBox1.SelectedIndex != -1 ? comboBox1.SelectedItem.ToString() : null;
 
-            // Build the WHERE clause dynamically based on provided inputs
             List<string> conditions = new List<string>();
 
             if (!string.IsNullOrEmpty(productId))
@@ -278,7 +256,6 @@ namespace WasteManagementSystem
                 {
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        // Add parameters only for the inputs provided
                         if (!string.IsNullOrEmpty(productId))
                         {
                             command.Parameters.AddWithValue("@ProductId", productId);
@@ -299,7 +276,6 @@ namespace WasteManagementSystem
                             DataTable searchResults = new DataTable();
                             adapter.Fill(searchResults);
 
-                            // Bind search results to the DataGridView
                             dataGridView1.DataSource = searchResults;
 
                             if (searchResults.Rows.Count == 0)
@@ -322,15 +298,13 @@ namespace WasteManagementSystem
             textBox2.Clear();
             textBox3.Clear();
             comboBox1.SelectedIndex = -1;
-            LoadProductData(); // Reload all products
+            LoadProductData();
         }
 
         private void button6_Click(object sender, EventArgs e)
         {
-            // Check if any row is selected in dataGridView2
             if (dataGridView2.SelectedRows.Count > 0)
             {
-                // Confirm the deletion with the user
                 DialogResult result = MessageBox.Show("Are you sure you want to delete the selected row?",
                                                       "Confirm Deletion",
                                                       MessageBoxButtons.YesNo,
@@ -338,12 +312,10 @@ namespace WasteManagementSystem
 
                 if (result == DialogResult.Yes)
                 {
-                    // Loop through all selected rows and remove them
                     foreach (DataGridViewRow selectedRow in dataGridView2.SelectedRows)
                     {
-                        if (!selectedRow.IsNewRow) // Ensure the selected row is not a new row
+                        if (!selectedRow.IsNewRow)
                         {
-                            // Remove from the data source
                             dataGridView2.Rows.Remove(selectedRow);
                         }
                     }
@@ -360,7 +332,6 @@ namespace WasteManagementSystem
         {
             decimal totalPrice = 0;
 
-            // Calculate total price
             foreach (DataGridViewRow row in dataGridView2.Rows)
             {
                 if (row.Cells["PRICE"].Value != null && row.Cells["QUANTITY"].Value != null)
@@ -371,14 +342,11 @@ namespace WasteManagementSystem
                 }
             }
 
-            // Display the total price
             label15.Text = $"Total Price: {totalPrice:C}";
 
-            // Get the paid amount from the TextBox
             decimal paidAmount = 0;
             if (decimal.TryParse(textBox1.Text, out paidAmount))
             {
-                // Calculate remaining change or balance
                 decimal remainingChange = paidAmount - totalPrice;
 
                 if (remainingChange >= 0)
@@ -406,51 +374,42 @@ namespace WasteManagementSystem
 
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
-            // Recalculate the remaining change when the paid amount changes
             CalculateTotalPriceAndChange();
         }
 
 
         private void PrintReceipt(object sender, PrintPageEventArgs e)
         {
-            // Set up the font and brush for printing
             Font font = new Font("Courier New", 10);
             Brush brush = Brushes.Black;
 
-            // Define the starting position for printing
             float x = 10;
             float y = 10;
-            float lineHeight = font.GetHeight(e.Graphics) + 2; // Adjust line spacing
+            float lineHeight = font.GetHeight(e.Graphics) + 2;
 
-            // Loop through each line of the receipt content and print it
             foreach (string line in receiptContent.ToString().Split(new string[] { Environment.NewLine }, StringSplitOptions.None))
             {
                 e.Graphics.DrawString(line, font, brush, x, y);
-                y += lineHeight; // Move to the next line
+                y += lineHeight;
             }
 
-            // Indicate whether there are more pages to print (in case of multiple pages)
-            e.HasMorePages = false; // We assume there's only one page for simplicity
+            e.HasMorePages = false;
         }
 
         private void DisplayReceipt()
         {
-            // Clear any previous content from the receipt
             receiptContent.Clear();
 
-            // Check if there are ordered products
             if (orderedProductsTable.Rows.Count == 0)
             {
                 MessageBox.Show("No products ordered.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            // Add receipt header
             receiptContent.AppendLine("Receipt");
             receiptContent.AppendLine("-------------------------------------------------");
             receiptContent.AppendLine("Product Name     Quantity    Price    Total");
 
-            // Add ordered products
             decimal totalPrice = 0;
             foreach (DataRow row in orderedProductsTable.Rows)
             {
@@ -459,7 +418,6 @@ namespace WasteManagementSystem
                 decimal price = Convert.ToDecimal(row["PRICE"]);
                 decimal total = price * quantity;
 
-                // Add product details to receipt content
                 receiptContent.AppendLine($"{productName,-15} {quantity,-10} {price:C} {total:C}");
                 totalPrice += total;
             }
@@ -467,7 +425,6 @@ namespace WasteManagementSystem
             receiptContent.AppendLine("-------------------------------------------------");
             receiptContent.AppendLine($"Total Price: {totalPrice:C}");
 
-            // Add payment details
             decimal paidAmount = 0;
             if (decimal.TryParse(textBox1.Text, out paidAmount))
             {
@@ -491,17 +448,14 @@ namespace WasteManagementSystem
             receiptContent.AppendLine("-------------------------------------------------");
             receiptContent.AppendLine("Thank you for your purchase!");
 
-            // Assign the PrintPage event handler
             printDocument.PrintPage += new PrintPageEventHandler(PrintReceipt);
 
-            // Show print preview dialog
             PrintPreviewDialog printPreviewDialog = new PrintPreviewDialog();
             printPreviewDialog.Document = printDocument;
             printPreviewDialog.ShowDialog();
         }
         private void button7_Click(object sender, EventArgs e)
         {
-            // Confirm payment and notify the user
             decimal totalPrice = decimal.Parse(label15.Text.Replace("Total Price: $", ""));
             decimal paidAmount = 0;
             if (decimal.TryParse(textBox1.Text, out paidAmount))
@@ -512,7 +466,6 @@ namespace WasteManagementSystem
                 {
                     MessageBox.Show($"Payment successful! Your change is {remainingChange:C}.", "Payment Successful", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                    // Display receipt using PrintDocument
                     DisplayReceipt();
 
                     textBox1.Clear();
@@ -542,12 +495,10 @@ namespace WasteManagementSystem
 
         private void button3_Click(object sender, EventArgs e)
         {
-            // Open Form13 (Add)
             ProductManagementForm addForm = new ProductManagementForm();
             addForm.Show();
 
-            // Close or hide current form (Form14)
-            this.Close(); // Use this.Hide() if you don't want to close the current form
+            this.Close();
         }
 
         private void panel2_Paint(object sender, PaintEventArgs e)

@@ -33,10 +33,8 @@ namespace WasteManagementSystem
                         DataTable dataTable = new DataTable();
                         adapter.Fill(dataTable);
 
-                        
                         dataGridView1.DataSource = dataTable;
 
-                        
                         dataGridView1.Columns["ORDER_ID"].HeaderText = "Order ID";
                         dataGridView1.Columns["PRODUCT_ID"].HeaderText = "Product ID";
                         dataGridView1.Columns["PRODUCT_NAME"].HeaderText = "Product Name";
@@ -71,42 +69,35 @@ namespace WasteManagementSystem
 
         private void button1_Click(object sender, EventArgs e)
         {
-            {
-                
-                DialogResult result = MessageBox.Show(
-                    "Are you sure you want to log out?",
-                    "Logout Confirmation",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to log out?",
+                "Logout Confirmation",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
 
-                
-                if (result == DialogResult.Yes)
+            if (result == DialogResult.Yes)
+            {
+                try
                 {
-                    try
-                    {
-                        
-                        CashierLoginForm loginForm = new CashierLoginForm();
-                        this.Hide(); 
-                        loginForm.ShowDialog();
-                        this.Close(); 
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show($"An error occurred during logout: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
+                    CashierLoginForm loginForm = new CashierLoginForm();
+                    this.Hide(); 
+                    loginForm.ShowDialog();
+                    this.Close(); 
                 }
-                else
+                catch (Exception ex)
                 {
-                    
-                    return;
+                    MessageBox.Show($"An error occurred during logout: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
+            }
+            else
+            {
+                return;
             }
         }
         private void DisplayTotalPrice()
         {
             string connectionString = "data source=DESKTOP-3LGATT9\\SQLEXPRESS; database=PROJECT; integrated security=SSPI";
 
-            
             string query = "SELECT SUM(PRICE * QUANTITY) AS totalPrice FROM [dbo].[ORDERS]";
 
             try
@@ -123,7 +114,6 @@ namespace WasteManagementSystem
                         {
                             decimal totalPrice = Convert.ToDecimal(result);
 
-                            
                             labelPrice.Text = $" {totalPrice:C2}"; 
                         }
 
