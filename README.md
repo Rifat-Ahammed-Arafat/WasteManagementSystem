@@ -109,8 +109,8 @@ Press F5
 ```
 
 #### Step 4: Test with These Accounts
-- **Admin**: admin / admin123
-- **Cashier**: cashier / cashier123
+- **Admin**: 123 / 123
+- **Cashier**: 456 / 456
 - **User**: testuser / password123 (or register new)
 
 ---

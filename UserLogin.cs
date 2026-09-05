@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -111,7 +111,9 @@ namespace WasteManagementSystem
 
         private void button2_Click(object sender, EventArgs e)
         {
-
+            this.Hide();
+            UserRegistrationForm form1 = new UserRegistrationForm();
+            form1.ShowDialog();
         }
 
         private void USERIDtextBox_TextChanged(object sender, EventArgs e)
@@ -126,7 +128,9 @@ namespace WasteManagementSystem
 
         private void pictureBox2_Click(object sender, EventArgs e)
         {
-
+            this.Hide();
+            RoleSelectionForm form1 = new RoleSelectionForm();
+            form1.ShowDialog();
         }
     }
 }
