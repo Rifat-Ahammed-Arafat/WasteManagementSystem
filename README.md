@@ -202,7 +202,7 @@ All 7 tables needed:
 ---
 
 ### Role 2: Admin
-**Login**: admin / admin123
+**Login**: 123 / 123
 
 **Features**:
 - View all waste submissions
@@ -214,7 +214,7 @@ All 7 tables needed:
 ---
 
 ### Role 3: Cashier
-**Login**: cashier / cashier123
+**Login**: 456 / 456
 
 **Features**:
 - Manage products
@@ -239,7 +239,7 @@ All 7 tables needed:
 ### For Admin
 
 1. **Launch App** → Select "Admin" role
-2. **Login** → admin / admin123
+2. **Login** → 123 / 123
 3. **View Dashboard** → See all submissions and revenue
 4. **Manage Users** → Click "User Management"
 5. **View Orders** → Click "Order View"
@@ -247,7 +247,7 @@ All 7 tables needed:
 ### For Cashier
 
 1. **Launch App** → Select "Cashier" role
-2. **Login** → cashier / cashier123
+2. **Login** → 456 / 456
 3. **View Dashboard** → Check recent orders
 4. **Manage Products** → Click "Product Management"
 5. **Process Orders** → Click "Point of Sale"
@@ -304,8 +304,8 @@ All 7 tables needed:
 **Solution**:
 1. Verify credentials are correct
 2. Check account exists in database
-3. Admin: admin/admin123
-4. Cashier: cashier/cashier123
+3. Admin: 123 / 123
+4. Cashier: 456 / 456
 5. Users: register new account
 
 ### Issue: "Subscription check failed"
